@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아이디어 노트 — 거인의 어깨 아카이브</title>
+<meta name="theme-color" content="#F8F9FA">
+<meta name="description" content="매주 월·목 GitHub 아이디어 레이더가 찾은 저장소를 날짜·분야별로 쌓아 두고, 내 버전 수익화안과 메모까지 붙여 두는 아이디어 아카이브.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234F46E5'/%3E%3Cpath d='M16 6l2.3 7.7L26 16l-7.7 2.3L16 26l-2.3-7.7L6 16l7.7-2.3z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:'Pretendard';
+  src:url('PretendardVariable.woff2') format('woff2-variations');
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --bg:#F8F9FA;
+  --paper:#FFFFFF;
+  --ink:#0F172A;
+  --ink2:#334155;
+  --ink3:#475569;
+  --muted:#64748B;
+  --faint:#94A3B8;
+  --line:#E2E8F0;
+  --line2:#EFF3F8;
+  --navy:#1E293B;
+  --navy-soft:#EEF2F6;
+  --indigo:#4F46E5;
+  --indigo-2:#4338CA;
+  --indigo-soft:#EEF2FF;
+  --indigo-line:#D7DDFB;
+  --amber:#B45309;
+  --amber-soft:#FFFBEB;
+  --amber-line:#FDE68A;
+  --star:#F59E0B;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -18px rgba(15,23,42,.4);
+  --r-card:16px;
+  --pad:20px;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  font-weight:400;
+  letter-spacing:-0.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+}
+button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; letter-spacing:inherit; }
+a{ color:inherit; text-decoration:none; }
+input,textarea{ font:inherit; color:inherit; }
+::selection{ background:rgba(79,70,229,.16); }
+:focus-visible{ outline:2px solid var(--indigo); outline-offset:2px; border-radius:6px; }
+
+.eyebrow{
+  margin:0;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.num{ font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1; }
+
+/* ---------- shell ---------- */
+.app{
+  height:100dvh;
+  display:grid;
+  grid-template-columns:1fr;
+  overflow:hidden;
+}
+.rail{ display:none; }
+.list-pane{ min-width:0; overflow:hidden; display:flex; flex-direction:column; }
+.list-scroll{ flex:1; overflow-y:auto; overscroll-behavior:contain; }
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:relative; z-index:30;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px;
+  padding:14px var(--pad) 10px;
+  background:rgba(248,249,250,.92);
+  backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+}
+.brand{ display:flex; align-items:center; gap:9px; min-width:0; }
+.brand .mark{ width:21px; height:21px; color:var(--indigo); flex:none; }
+.brand-txt{ display:flex; align-items:baseline; gap:7px; min-width:0; }
+.brand-txt b{ font-size:12px; font-weight:780; letter-spacing:.14em; color:var(--navy); white-space:nowrap; }
+.brand-txt i{ font-style:normal; font-size:11px; color:var(--faint); letter-spacing:0; white-space:nowrap; }
+.beta{
+  flex:none;
+  font-size:9.5px; font-weight:700; letter-spacing:.1em;
+  color:var(--muted); border:1px solid var(--line);
+  padding:2px 6px; border-radius:4px; background:#fff;
+}
+
+/* ---------- hero ---------- */
+.hero{ padding:12px var(--pad) 16px; }
+.hero h1{
+  margin:8px 0 0;
+  font-size:27px; line-height:1.24; font-weight:800;
+  letter-spacing:-0.035em; color:var(--ink);
+}
+.hero h1 small{
+  display:block; margin-top:4px;
+  font-size:12px; font-weight:650; letter-spacing:.02em;
+  color:var(--indigo);
+}
+.hero .sub{
+  margin:10px 0 0;
+  font-size:13px; line-height:1.62; color:var(--muted);
+  letter-spacing:-0.01em; word-break:keep-all;
+}
+.stats{ display:flex; margin:16px 0 0; padding:0; }
+.stats div{ flex:1; min-width:0; padding:0 0 0 13px; border-left:1px solid var(--line); }
+.stats div:first-child{ padding-left:0; border-left:0; }
+.stats dt{ margin:0; font-size:10.5px; color:var(--faint); letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.stats dd{
+  margin:3px 0 0;
+  font-size:18px; font-weight:750; letter-spacing:-0.03em; color:var(--ink);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.stats dd small{ font-size:11px; font-weight:600; color:var(--muted); margin-left:2px; letter-spacing:0; }
+.stats dd .st{ color:var(--star); }
+
+/* ---------- sticky filters ---------- */
+.sticky{
+  position:sticky; top:0; z-index:25;
+  background:rgba(248,249,250,.95);
+  backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:7px var(--pad) 8px;
+}
+.dates{
+  display:flex; align-items:center; gap:5px;
+  margin:0 -4px; padding:1px 4px 2px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.dates::-webkit-scrollbar{ display:none; }
+.dates.fade-r{
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px), transparent 100%);
+  mask-image:linear-gradient(to right,#000 calc(100% - 18px), transparent 100%);
+}
+.dchip{
+  flex:none; display:inline-flex; align-items:center; gap:5px;
+  height:30px; padding:0 10px;
+  border:1px solid var(--line); border-radius:999px; background:#fff;
+  font-size:11.5px; font-weight:600; color:var(--ink3);
+  font-variant-numeric:tabular-nums; letter-spacing:-0.015em; white-space:nowrap;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.dchip em{ font-style:normal; font-size:10px; font-weight:700; color:var(--faint); letter-spacing:0; }
+.dchip .dw{ font-weight:550; color:var(--faint); }
+.dchip:hover{ border-color:#C7D0DB; }
+.dchip.on{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.dchip.on em,.dchip.on .dw{ color:rgba(255,255,255,.72); }
+
+.cats{
+  display:flex; flex-wrap:wrap; gap:4px;
+  margin-top:6px;
+}
+.cchip{
+  display:inline-flex; align-items:center; gap:4px;
+  height:28px; padding:0 7px;
+  border:1px solid var(--line); border-radius:8px; background:#fff;
+  font-size:11px; font-weight:600; color:var(--ink3);
+  letter-spacing:-0.02em; white-space:nowrap;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.cchip em{ font-style:normal; font-size:10px; font-weight:700; color:var(--faint); letter-spacing:0; font-variant-numeric:tabular-nums; }
+.cchip:hover{ border-color:#C7D0DB; }
+.cchip.on{ background:var(--indigo-soft); border-color:var(--indigo-line); color:var(--indigo-2); }
+.cchip.on em{ color:var(--indigo); }
+
+.starline{ margin-top:6px; }
+.starnote{
+  display:flex; align-items:center; gap:7px; width:100%;
+  height:32px; padding:0 10px;
+  border:1px solid var(--line); border-radius:9px; background:#fff;
+  font-size:11.5px; font-weight:650; color:var(--ink3);
+  letter-spacing:-0.015em; text-align:left;
+  transition:border-color .15s, background .15s, color .15s;
+}
+.starnote .ic{ flex:none; width:13px; height:13px; color:#C3CAD3; }
+.starnote .lb{ flex:1; min-width:0; }
+.starnote .n{ font-size:10px; font-weight:700; color:var(--faint); font-variant-numeric:tabular-nums; }
+.starnote .sw{
+  flex:none; width:30px; height:18px; border-radius:999px;
+  background:#E2E8F0; position:relative; transition:background .18s;
+}
+.starnote .sw::after{
+  content:''; position:absolute; top:2px; left:2px;
+  width:14px; height:14px; border-radius:50%; background:#fff;
+  box-shadow:0 1px 2px rgba(15,23,42,.25);
+  transition:transform .18s;
+}
+.starnote:hover{ border-color:#C7D0DB; }
+.starnote.on{ background:var(--amber-soft); border-color:var(--amber-line); color:var(--amber); }
+.starnote.on .ic{ color:var(--star); }
+.starnote.on .n{ color:var(--amber); }
+.starnote.on .sw{ background:var(--star); }
+.starnote.on .sw::after{ transform:translateX(12px); }
+
+/* ---------- list ---------- */
+.list{ padding:0 0 44px; }
+.listinfo{
+  display:flex; align-items:center; gap:8px;
+  padding:14px var(--pad) 0;
+  font-size:11px; color:var(--faint); letter-spacing:-0.01em;
+}
+.listinfo b{ font-weight:700; color:var(--ink3); font-variant-numeric:tabular-nums; }
+.listinfo .sp{ flex:1; }
+.reset{
+  font-size:11px; font-weight:650; color:var(--indigo);
+  border:1px solid var(--indigo-line); background:#fff;
+  height:24px; padding:0 8px; border-radius:7px;
+}
+.dayhead{ display:flex; align-items:center; gap:11px; padding:18px var(--pad) 10px; }
+.dtile{
+  flex:none; width:44px; height:44px; border-radius:12px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  background:#fff; border:1px solid var(--line);
+  box-shadow:0 1px 1px rgba(15,23,42,.03);
+  transition:border-color .15s, transform .15s;
+}
+.dtile b{ font-size:12px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.2; }
+.dtile i{ font-style:normal; font-size:9.5px; font-weight:650; color:var(--faint); line-height:1.2; }
+.dtile:hover{ border-color:#C7D0DB; transform:translateY(-1px); }
+.dayhead .dm{ flex:1; min-width:0; }
+.dayhead h2{
+  margin:0; font-size:12px; font-weight:700; color:var(--ink2);
+  letter-spacing:-.015em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.dayhead h2 span{ font-weight:600; color:var(--faint); }
+.dmeta{
+  display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+  margin-top:3px; font-size:10.5px; color:var(--faint); letter-spacing:-.01em;
+}
+.dmeta .dsep{ color:#CBD5E1; }
+.dayhead .dn{
+  flex:none; font-size:10.5px; font-weight:750; color:var(--indigo);
+  background:var(--indigo-soft); padding:2px 8px; border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.exnote{
+  margin:0 var(--pad) 10px; padding:10px 12px;
+  border:1px dashed var(--amber-line); border-radius:10px;
+  background:var(--amber-soft);
+  font-size:11.5px; line-height:1.58; color:#8A5A18; letter-spacing:-.01em;
+}
+.exnote b{ font-weight:750; }
+
+.cards{ padding:0 var(--pad); display:flex; flex-direction:column; gap:10px; }
+
+.card{
+  position:relative;
+  display:block; width:100%; text-align:left;
+  padding:15px 15px 13px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow);
+  transition:border-color .16s, transform .16s, box-shadow .16s;
+}
+.card:hover{ border-color:#CFD8E3; transform:translateY(-1px); }
+.card.ex{ background:#FFFEFB; border-style:dashed; border-color:#EBD9A8; }
+.card.sel{ border-color:var(--indigo); box-shadow:0 0 0 1px var(--indigo), 0 10px 24px -20px rgba(15,23,42,.5); }
+
+.crow{ display:flex; align-items:center; gap:6px; min-width:0; }
+.cat{
+  flex:none; display:inline-flex; align-items:center; gap:5px;
+  height:20px; padding:0 7px;
+  font-size:10px; font-weight:700; letter-spacing:-0.005em;
+  border:1px solid transparent; border-radius:6px; white-space:nowrap;
+}
+.cat i{ width:5px; height:5px; border-radius:50%; background:currentColor; flex:none; }
+.cat.invest{ color:#4338CA; background:#EEF2FF; border-color:#DCE1FB; }
+.cat.tool{ color:#0F766E; background:#ECFDF5; border-color:#CDEEE6; }
+.cat.game{ color:#9A3412; background:#FFF5ED; border-color:#FBE0CC; }
+.cat.etc{ color:#475569; background:#F1F5F9; border-color:#E2E8F0; }
+.repo{
+  font-size:11.5px; font-weight:650; color:var(--ink2);
+  letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  min-width:0;
+}
+.repo .own{ color:var(--faint); font-weight:550; }
+.starnum{ flex:none; font-size:11px; font-weight:650; color:var(--amber); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.crow .sp{ flex:1; min-width:4px; }
+.bstar{
+  flex:none; display:inline-flex; align-items:center; gap:3px;
+  height:24px; padding:0 8px 0 6px;
+  border:1px solid var(--line); border-radius:7px; background:#fff;
+  font-size:10.5px; font-weight:700; color:var(--muted);
+  letter-spacing:-0.01em; white-space:nowrap;
+  transition:border-color .15s, background .15s, color .15s;
+}
+.bstar svg{ width:11px; height:11px; }
+.bstar:hover{ border-color:var(--amber-line); color:var(--amber); }
+.bstar.on{ background:var(--amber-soft); border-color:var(--amber-line); color:var(--amber); }
+
+.card h3{
+  margin:9px 0 0;
+  font-size:16.5px; line-height:1.4; font-weight:760;
+  letter-spacing:-0.028em; color:var(--ink);
+  word-break:keep-all;
+}
+.what{
+  margin:8px 0 0;
+  font-size:12.5px; line-height:1.62; color:var(--ink3);
+  letter-spacing:-0.012em; word-break:keep-all;
+}
+.card h3 .tbtn{
+  display:block; width:100%; text-align:left;
+  font:inherit; color:inherit; letter-spacing:inherit; word-break:keep-all;
+}
+.what b{
+  display:inline-block; margin-right:4px;
+  font-size:9.5px; font-weight:750; letter-spacing:.04em;
+  color:var(--faint); vertical-align:1px;
+}
+.variant{
+  position:relative;
+  margin:11px 0 0; padding:11px 12px 12px 13px;
+  background:linear-gradient(180deg,#F6F7FF 0%,var(--indigo-soft) 100%);
+  border:1px solid var(--indigo-line);
+  border-radius:11px;
+  overflow:hidden;
+}
+.variant::before{
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--indigo);
+}
+.vhead{ display:flex; align-items:center; gap:6px; }
+.vhead b{
+  font-size:10px; font-weight:800; letter-spacing:.02em;
+  color:var(--indigo-2);
+}
+.vhead s{
+  text-decoration:none; font-size:9.5px; font-weight:650; letter-spacing:.02em;
+  color:#8B93D9;
+}
+.variant p{
+  margin:5px 0 0;
+  font-size:12.5px; line-height:1.66; color:#2C3560;
+  letter-spacing:-0.013em; word-break:keep-all;
+}
+.memonote{
+  margin:10px 0 0; padding:8px 10px;
+  background:#F8FAFC; border:1px dashed var(--line); border-radius:9px;
+  font-size:11.5px; line-height:1.58; color:var(--muted);
+  letter-spacing:-0.012em; word-break:keep-all;
+}
+.memonote b{ margin-right:5px; font-size:9.5px; font-weight:750; letter-spacing:.04em; color:var(--indigo-2); }
+
+.card .foot{
+  display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+  margin:11px 0 0; padding-top:10px;
+  border-top:1px solid var(--line2);
+}
+.mchip{
+  display:inline-flex; align-items:center;
+  font-size:10px; font-weight:650; color:var(--ink3);
+  background:#F4F6F9; border:1px solid #E8EDF3;
+  padding:2px 7px; border-radius:5px; letter-spacing:-0.01em;
+}
+.card .foot .sp{ flex:1; }
+.go{
+  display:inline-flex; align-items:center; gap:3px;
+  font-size:10.5px; font-weight:700; color:var(--indigo);
+  letter-spacing:-0.01em; white-space:nowrap;
+}
+.go svg{ width:10px; height:10px; }
+
+.listfoot{
+  display:flex; align-items:flex-start; gap:9px;
+  margin:22px var(--pad) 0; padding:14px 0 0;
+  border-top:1px dashed var(--line);
+  font-size:10.5px; line-height:1.6; color:var(--faint); letter-spacing:-0.01em;
+  word-break:keep-all;
+}
+.listfoot b{ font-weight:750; color:var(--ink3); }
+.listfoot .lf-dot{
+  flex:none; width:6px; height:6px; margin-top:5px; border-radius:50%;
+  background:var(--indigo); box-shadow:0 0 0 3px var(--indigo-soft);
+}
+
+.empty{
+  margin:20px var(--pad); padding:32px 18px;
+  border:1px dashed var(--line); border-radius:var(--r-card);
+  text-align:center; background:#fff;
+}
+.empty .big{ font-size:14.5px; font-weight:750; color:var(--ink2); letter-spacing:-0.02em; }
+.empty p{ margin:6px 0 0; font-size:12px; color:var(--muted); line-height:1.62; word-break:keep-all; }
+.empty button{
+  margin-top:14px; height:34px; padding:0 14px;
+  border-radius:9px; background:var(--navy); color:#fff;
+  font-size:12px; font-weight:700; letter-spacing:-0.01em;
+}
+
+/* ---------- reader ---------- */
+.read-pane{
+  position:fixed; inset:0; z-index:60;
+  background:var(--paper);
+  display:flex; flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .32s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+  box-shadow:-20px 0 40px -30px rgba(15,23,42,.45);
+}
+.read-pane.open{ transform:translateX(0); }
+.r-head{
+  flex:none;
+  display:flex; align-items:center; gap:8px;
+  height:54px; padding:0 12px 0 6px;
+  background:#fff; border-bottom:1px solid var(--line2);
+  position:relative; z-index:2;
+}
+.r-head .back{
+  flex:none; width:38px; height:38px; border-radius:10px;
+  display:inline-flex; align-items:center; justify-content:center; color:var(--ink2);
+}
+.r-head .back:hover{ background:#F1F5F9; }
+.r-head .back svg{ width:18px; height:18px; }
+.r-head .r-lab{
+  flex:1; min-width:0;
+  font-size:11.5px; font-weight:600; color:var(--muted);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-0.01em;
+}
+.r-head .r-lab b{ color:var(--ink2); font-weight:700; }
+.r-head .act{
+  flex:none; display:inline-flex; align-items:center; gap:4px;
+  height:30px; padding:0 10px; border-radius:8px;
+  font-size:11.5px; font-weight:700; color:var(--ink3);
+  border:1px solid var(--line); background:#fff;
+}
+.r-head .act svg{ width:12px; height:12px; }
+.r-head .act:hover{ border-color:var(--amber-line); color:var(--amber); }
+.r-head .act.on{ background:var(--amber-soft); border-color:var(--amber-line); color:var(--amber); }
+.read-scroll{ flex:1; overflow-y:auto; overscroll-behavior:contain; }
+.reader{ padding:18px var(--pad) 56px; max-width:680px; margin:0 auto; }
+.reader.blank{ display:flex; align-items:center; justify-content:center; min-height:60vh; }
+.reader.blank p{ margin:0; font-size:13px; color:var(--faint); text-align:center; line-height:1.7; }
+
+.r-meta{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.r-meta .dot{ width:2px; height:2px; border-radius:50%; background:#CBD5E1; flex:none; }
+.exchip{
+  font-size:9.5px; font-weight:700; letter-spacing:.06em;
+  color:var(--amber); background:var(--amber-soft); border:1px solid var(--amber-line);
+  padding:1px 5px; border-radius:4px;
+}
+.r-meta time{ font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums; letter-spacing:0; }
+.reader h1{
+  margin:11px 0 0;
+  font-size:23px; line-height:1.34; font-weight:800;
+  letter-spacing:-0.035em; color:var(--ink); word-break:keep-all;
+}
+.r-repo{
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  margin:10px 0 0; font-size:12px; color:var(--muted); letter-spacing:-0.01em;
+}
+.r-repo a{
+  display:inline-flex; align-items:center; gap:4px;
+  font-weight:650; color:var(--ink2); border-bottom:1px solid var(--line);
+  padding-bottom:1px;
+}
+.r-repo a:hover{ color:var(--indigo); border-color:var(--indigo-line); }
+.r-repo a svg{ width:11px; height:11px; color:var(--faint); }
+.r-repo .st{ font-weight:700; color:var(--amber); font-variant-numeric:tabular-nums; }
+.r-lead{
+  margin:12px 0 0;
+  font-size:14px; line-height:1.74; color:var(--ink3);
+  letter-spacing:-0.015em; word-break:keep-all;
+}
+.numstrip{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px; margin:16px 0 0;
+  background:var(--line); border:1px solid var(--line); border-radius:11px;
+  overflow:hidden;
+}
+.numstrip div{ background:#fff; padding:9px 10px; min-width:0; }
+.numstrip div:nth-child(n+3){ border-top:0; }
+.numstrip dt{ margin:0; font-size:9.5px; color:var(--faint); letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.numstrip dd{
+  margin:2px 0 0; font-size:13px; font-weight:750; color:var(--ink);
+  letter-spacing:-0.02em; font-variant-numeric:tabular-nums;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.numstrip dd.up{ color:#B45309; }
+.numstrip dd.lic{ font-size:11px; letter-spacing:-0.01em; }
+
+.sec{ margin:26px 0 0; }
+.sec-h{
+  display:flex; align-items:center; gap:8px;
+  margin:0 0 11px;
+  font-size:10.5px; font-weight:750; letter-spacing:.1em; color:var(--muted);
+  text-transform:uppercase;
+}
+.sec-h::after{ content:''; flex:1; height:1px; background:var(--line2); }
+.sec p{ margin:0; font-size:13.5px; line-height:1.82; color:var(--ink2); letter-spacing:-0.016em; word-break:keep-all; }
+.sec p + p{ margin-top:9px; }
+
+.vbox{
+  position:relative; margin:24px 0 0; padding:16px 16px 17px 18px;
+  background:linear-gradient(180deg,#F6F7FF 0%,var(--indigo-soft) 100%);
+  border:1px solid var(--indigo-line); border-radius:14px; overflow:hidden;
+}
+.vbox::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--indigo); }
+.vbox .eyebrow{ color:var(--indigo-2); letter-spacing:.1em; }
+.vbox .vt{ margin:9px 0 0; font-size:13.5px; line-height:1.84; color:#28305A; letter-spacing:-0.016em; word-break:keep-all; }
+.pitch{
+  display:block; margin:12px 0 0; padding:10px 12px;
+  background:rgba(255,255,255,.72); border:1px solid #DDE3FB; border-radius:9px;
+  font-size:12.5px; font-weight:700; line-height:1.6; color:var(--indigo-2);
+  letter-spacing:-0.015em; word-break:keep-all;
+}
+.pitch s{ display:block; text-decoration:none; font-size:9.5px; font-weight:700; letter-spacing:.1em; color:#8B93D9; margin-bottom:3px; }
+
+.mrow{
+  display:grid; grid-template-columns:52px 1fr; gap:10px;
+  padding:11px 0; border-top:1px solid var(--line2);
+  align-items:start;
+}
+.mrow:first-of-type{ border-top:1px solid var(--line); }
+.mk{
+  font-size:10.5px; font-weight:750; color:var(--indigo-2);
+  background:var(--indigo-soft); border:1px solid var(--indigo-line);
+  border-radius:5px; padding:2px 0; text-align:center; letter-spacing:-0.01em;
+}
+.mrow p{ margin:0; font-size:12.5px; line-height:1.7; color:var(--ink3); letter-spacing:-0.014em; word-break:keep-all; }
+
+.caution{
+  margin:14px 0 0; padding:12px 13px;
+  background:var(--amber-soft); border:1px solid var(--amber-line); border-radius:10px;
+  font-size:11.5px; line-height:1.62; color:#8A5A18; letter-spacing:-0.01em; word-break:keep-all;
+}
+.caution b{ font-weight:750; }
+
+.memo{ margin:26px 0 0; }
+.memo textarea{
+  width:100%; min-height:96px; padding:12px 13px;
+  border:1px solid var(--line); border-radius:11px; background:#FCFDFE;
+  font-size:13px; line-height:1.7; color:var(--ink); letter-spacing:-0.01em;
+  resize:vertical; outline-offset:1px;
+}
+.memo textarea::placeholder{ color:#AEB7C2; }
+.memo textarea:focus{ border-color:var(--indigo-line); background:#fff; box-shadow:0 0 0 3px rgba(79,70,229,.07); }
+.memo .mfoot{
+  display:flex; align-items:center; gap:6px; margin-top:7px;
+  font-size:10.5px; color:var(--faint); letter-spacing:-0.01em;
+}
+.memo .mfoot .saved{ color:var(--indigo); font-weight:700; opacity:0; transition:opacity .2s; }
+.memo .mfoot .saved.on{ opacity:1; }
+.memo .mfoot .sp{ flex:1; }
+.memo .mfoot .cnt{ font-variant-numeric:tabular-nums; }
+
+.notice{
+  display:block; margin:16px 0 0; padding:11px 13px;
+  background:var(--amber-soft); border:1px dashed var(--amber-line); border-radius:10px;
+  font-size:11.5px; line-height:1.6; color:#8A5A18; letter-spacing:-0.01em; word-break:keep-all;
+}
+.notice b{ font-weight:750; }
+
+.r-foot{ margin:30px 0 0; }
+.btn-primary{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  height:47px; width:100%;
+  background:var(--indigo); color:#fff; border-radius:12px;
+  font-size:13.5px; font-weight:700; letter-spacing:-0.015em;
+  transition:background .15s;
+}
+.btn-primary:hover{ background:var(--indigo-2); }
+.btn-primary svg{ width:15px; height:15px; }
+.btn-primary.off{ background:#E9EDF3; color:var(--faint); pointer-events:none; }
+.nextcard{
+  display:block; width:100%; text-align:left;
+  margin-top:10px; padding:14px 15px;
+  border:1px solid var(--line); border-radius:12px; background:#fff;
+  transition:border-color .15s;
+}
+.nextcard:hover{ border-color:#C7D0DB; }
+.nextcard .eyebrow{ margin-bottom:5px; }
+.nextcard .nt{ font-size:13px; font-weight:650; color:var(--ink2); letter-spacing:-0.02em; line-height:1.45; word-break:keep-all; }
+.nextcard .nm{ margin-top:4px; font-size:10.5px; color:var(--faint); font-variant-numeric:tabular-nums; }
+
+/* ---------- scrollbars ---------- */
+.list-scroll::-webkit-scrollbar, .read-scroll::-webkit-scrollbar{ width:10px; }
+.list-scroll::-webkit-scrollbar-thumb, .read-scroll::-webkit-scrollbar-thumb{
+  background:#DCE3EC; border-radius:10px; border:3px solid var(--paper);
+}
+.list-scroll::-webkit-scrollbar-track{ background:transparent; }
+
+/* ---------- desktop ---------- */
+@media (max-width:389px){
+  :root{ --pad:16px; }
+  .cchip{ height:27px; padding:0 8px; font-size:11px; }
+  .hero h1{ font-size:25px; }
+  .brand-txt i{ display:none; }
+}
+@media (min-width:760px){
+  :root{ --pad:28px; }
+}
+@media (min-width:720px) and (max-width:1023px){
+  .cards{ display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+  .dayhead .dm h2{ white-space:normal; }
+}
+@media (min-width:1024px){
+  body{ font-size:14.5px; }
+  .app{ grid-template-columns:212px 392px minmax(0,1fr); }
+  .rail{
+    display:flex; flex-direction:column;
+    border-right:1px solid var(--line);
+    background:#F2F5F8;
+    padding:22px 18px 18px;
+    min-width:0;
+  }
+  .rail-brand{ display:flex; align-items:center; gap:9px; padding:0 2px; }
+  .rail-brand .mark{ width:23px; height:23px; color:var(--indigo); flex:none; }
+  .rail-brand .bt{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+  .rail-brand b{ font-size:11.5px; font-weight:780; letter-spacing:.14em; color:var(--navy); }
+  .rail-brand i{ font-style:normal; font-size:10.5px; color:var(--faint); }
+  .rail-nav{ margin-top:24px; display:flex; flex-direction:column; gap:2px; }
+  .rnav{
+    display:flex; align-items:center; gap:7px;
+    height:34px; padding:0 10px; margin:0 -10px; border-radius:8px;
+    font-size:12.5px; font-weight:600; color:var(--ink3); letter-spacing:-0.015em;
+    transition:background .15s, color .15s;
+  }
+  .rnav .n{ font-size:10.5px; font-weight:700; color:var(--faint); font-variant-numeric:tabular-nums; margin-left:auto; }
+  .rnav:hover{ background:#E9EEF4; }
+  .rnav.on{ background:#fff; color:var(--ink); box-shadow:0 1px 1px rgba(15,23,42,.05); }
+  .rnav.on .n{ color:var(--indigo); }
+  .rnav .sdot{ width:5px; height:5px; border-radius:50%; flex:none; }
+  .rnav .sdot.invest{ background:#4F46E5; }
+  .rnav .sdot.tool{ background:#0F766E; }
+  .rnav .sdot.game{ background:#C2410C; }
+  .rnav .sdot.etc{ background:#64748B; }
+  .rnav .sdot.star{ background:#F59E0B; }
+  .rnav.star{ margin-top:6px; border-top:1px solid #E3E9F0; border-radius:0; padding-top:8px; height:38px; }
+  .rnav.star.on{ background:#fff; border-radius:8px; }
+  .rail-sec{ margin-top:24px; }
+  .rail-dates{ margin:0 -8px; display:flex; flex-direction:column; gap:1px; }
+  .rd{
+    display:flex; align-items:center; gap:6px;
+    height:28px; padding:0 8px; border-radius:7px;
+    font-size:11px; font-weight:600; color:var(--ink3);
+    letter-spacing:-.01em; font-variant-numeric:tabular-nums;
+    transition:background .15s, color .15s;
+  }
+  .rd .n{ margin-left:auto; font-size:10px; font-weight:700; color:var(--faint); font-variant-numeric:tabular-nums; }
+  .rd:hover{ background:#E9EEF4; }
+  .rd.on{ background:#fff; color:var(--indigo-2); box-shadow:0 1px 1px rgba(15,23,42,.05); }
+  .rd.on .n{ color:var(--indigo); }
+  .rail-foot{ margin-top:auto; padding-top:18px; border-top:1px solid #E3E9F0; }
+  .rail-foot p{ margin:0; font-size:10.5px; line-height:1.62; color:var(--faint); letter-spacing:-0.01em; }
+  .rail-foot .ver{ display:inline-block; margin-top:8px; font-size:9.5px; font-weight:700; letter-spacing:.1em; color:#AEB7C2; }
+
+  .list-pane{ border-right:1px solid var(--line); background:var(--bg); }
+  .topbar{ display:none; }
+  .hero{ padding:24px 24px 14px; }
+  .hero h1{ font-size:23px; margin-top:6px; }
+  .hero .sub{ font-size:12px; }
+  .stats{ margin-top:14px; }
+  .stats dd{ font-size:16px; }
+  .sticky{ padding:8px 24px 7px; }
+  .cats, .starline{ display:none; }
+  .listinfo{ padding:12px 24px 0; }
+  .dayhead{ padding:17px 24px 10px; }
+  .dayhead h2{ font-size:11.5px; }
+  .cards{ padding:0 24px; gap:9px; }
+  .card{ padding:14px 14px 12px; }
+  .card h3{ font-size:15.5px; }
+  .what{ font-size:11.8px; }
+  .variant p{ font-size:11.8px; }
+  .empty{ margin-left:24px; margin-right:24px; }
+  .exnote{ margin-left:24px; margin-right:24px; }
+
+  .read-pane{
+    position:relative; inset:auto; transform:none; box-shadow:none;
+    border-left:0; background:#fff;
+  }
+  .r-head{ height:52px; padding-left:22px; }
+  .r-head .back{ display:none; }
+  .reader{ padding:26px 32px 64px; max-width:660px; }
+  .reader h1{ font-size:25px; }
+  .numstrip{ grid-template-columns:repeat(4,minmax(0,1fr)); }}
+@media (min-width:1400px){
+  .app{ grid-template-columns:228px 420px minmax(0,1fr); }
+  .reader{ padding:32px 40px 72px; max-width:700px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ transition-duration:.001ms !important; animation-duration:.001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ rail (desktop) ============ -->
+  <aside class="rail" aria-label="아이디어 아카이브 메뉴">
+    <div class="rail-brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.6l2.1 6.6 6.6 2.1-6.6 2.1L12 20.1l-2.1-6.6-6.6-2.1 6.6-2.1z" fill="currentColor"/>
+        <circle cx="19.4" cy="4.9" r="1.5" fill="currentColor" opacity=".55"/>
+      </svg>
+      <div class="bt"><b>IDEA NOTE</b><i>아이디어 노트</i></div>
+    </div>
+    <nav class="rail-nav" id="railNav"></nav>
+    <div class="rail-sec">
+      <p class="eyebrow">날짜 아카이브</p>
+      <div class="rail-dates" id="railDates"></div>
+    </div>
+    <div class="rail-foot">
+      <p>월·목 20:00<br>GitHub 아이디어 레이더</p>
+      <span class="ver">v0.1 시안</span>
+    </div>
+  </aside>
+
+  <!-- ============ list ============ -->
+  <main class="list-pane">
+    <div class="list-scroll" id="listScroll">
+
+      <header class="topbar">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.6l2.1 6.6 6.6 2.1-6.6 2.1L12 20.1l-2.1-6.6-6.6-2.1 6.6-2.1z" fill="currentColor"/>
+            <circle cx="19.4" cy="4.9" r="1.5" fill="currentColor" opacity=".55"/>
+          </svg>
+          <div class="brand-txt"><b>IDEA NOTE</b><i>아이디어 노트</i></div>
+        </div>
+        <span class="beta">BETA</span>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">거인의 어깨 · GitHub 아이디어 아카이브</p>
+        <h1>아이디어 노트<small>남의 바퀴를 내 길로 바꾸는 노트</small></h1>
+        <p class="sub">월·목 저녁 8시, GitHub 아이디어 레이더가 찾아온 저장소를<br class="br-m">날짜와 분야별로 쌓아 두고 — 내 버전 수익화안과 메모까지 붙여 둡니다.</p>
+        <dl class="stats">
+          <div><dt>쌓인 아이디어</dt><dd id="stTotal">5<small>개</small></dd></div>
+          <div><dt>찜한 아이디어</dt><dd><span class="st">★</span> <span id="stStar">2</span><small>개</small></dd></div>
+          <div><dt>레이더 기록</dt><dd><span id="stRuns">1</span><small>회</small></dd></div>
+        </dl>
+      </section>
+
+      <div class="sticky" id="sticky">
+        <div class="dates" id="dateChips"></div>
+        <div class="cats" id="catChips"></div>
+        <div class="starline">
+          <button class="starnote" id="starToggle" aria-pressed="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l2.8 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.7 6.3 20.8l1.1-6.5L2.7 9.7l6.5-.9z" fill="currentColor"/></svg>
+            <span class="lb">찜한 아이디어만 보기</span>
+            <span class="n" id="starN">2</span>
+            <span class="sw" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="list" id="list"></div>
+    </div>
+  </main>
+
+  <!-- ============ reader ============ -->
+  <section class="read-pane" id="readPane" aria-label="아이디어 상세">
+    <header class="r-head">
+      <button class="back" id="backBtn" aria-label="목록으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="r-lab" id="rLab">아이디어 상세</div>
+      <button class="act" id="rStar" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l2.8 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.7 6.3 20.8l1.1-6.5L2.7 9.7l6.5-.9z" fill="currentColor"/></svg>
+        <span>찜</span>
+      </button>
+    </header>
+    <div class="read-scroll" id="readScroll">
+      <article class="reader" id="reader"></article>
+    </div>
+  </section>
+
+</div>
+
+<script src="ideas.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var IDEAS = (window.IDEA_DATA || []).slice();
+  var CATS = [
+    { k:'all',    l:'전체' },
+    { k:'invest', l:'투자·금융' },
+    { k:'tool',   l:'생산성·도구' },
+    { k:'game',   l:'게임·도파민' },
+    { k:'etc',    l:'기타' }
+  ];
+  var CATL = {};
+  CATS.forEach(function(c){ CATL[c.k] = c.l; });
+  var WD = ['일','월','화','수','목','금','토'];
+  var DEFAULT_STARRED = [];   /* 첫 방문에는 찜 없이 시작 — 직접 찜한 카드만 */
+  var K_STAR = 'inbn.starred', K_STATE = 'inbn.state', K_MEMO = 'inbn.memo.';
+
+  function store(k, v){
+    try{
+      if (v === undefined) return localStorage.getItem(k);
+      if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+    }catch(e){}
+    return null;
+  }
+
+  var starred;
+  try{
+    var raw = store(K_STAR);
+    starred = raw ? JSON.parse(raw) : DEFAULT_STARRED.slice();
+    if (!Array.isArray(starred)) starred = DEFAULT_STARRED.slice();
+  }catch(e){ starred = DEFAULT_STARRED.slice(); }
+
+  var state = { date:'all', cat:'all', starOnly:false, sel:null };
+  try{
+    var st = store(K_STATE);
+    if (st){
+      var o = JSON.parse(st);
+      if (o && typeof o === 'object'){
+        if (typeof o.date === 'string') state.date = o.date;
+        if (typeof o.cat === 'string') state.cat = o.cat;
+        if (typeof o.starOnly === 'boolean') state.starOnly = o.starOnly;
+      }
+    }
+  }catch(e){}
+
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+    });
+  };
+  function fmtNum(n){ return (n == null) ? '—' : Number(n).toLocaleString('ko-KR'); }
+  function fmtK(n){
+    if (n == null) return '—';
+    if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+    return Number(n).toLocaleString('ko-KR');
+  }
+  function dparts(d){
+    var p = String(d).split('-');
+    return { y:p[0], m:p[1], d:p[2], wd:WD[new Date(Date.UTC(+p[0], +p[1]-1, +p[2])).getUTCDay()] };
+  }
+  function dChip(d){
+    var p = dparts(d);
+    return p.y + '.' + p.m + '.' + p.d + ' (' + p.wd + ')';
+  }
+  function dLong(d){
+    var p = dparts(d);
+    return p.y + '년 ' + (+p.m) + '월 ' + (+p.d) + '일 ' + p.wd + '요일';
+  }
+  function dShort(d){ var p = dparts(d); return (+p.m) + '.' + p.d; }
+  function relDate(d){
+    var p = dparts(d);
+    var now = new Date();
+    var base = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = Date.UTC(+p.y, +p.m - 1, +p.d);
+    var diff = Math.round((target - base) / 86400000);
+    if (diff === 0) return '오늘';
+    if (diff === 1) return '내일 예정';
+    if (diff > 0) return diff + '일 뒤 예정';
+    if (diff === -1) return '어제';
+    if (diff === -3) return '지난 목요일';
+    return Math.abs(diff) + '일 전';
+  }
+
+  function isStar(id){ return starred.indexOf(id) !== -1; }
+  function isExDate(d){
+    var arr = IDEAS.filter(function(i){ return i.date === d; });
+    return arr.length > 0 && arr.every(function(i){ return i.example; });
+  }
+  function passCat(i){ return state.cat === 'all' || i.cat === state.cat; }
+  function passStar(i){ return !state.starOnly || isStar(i.id); }
+  function passDate(i){ return state.date === 'all' || i.date === state.date; }
+
+  function listBase(){ return IDEAS.filter(function(i){ return passCat(i) && passStar(i); }); }
+  function listVisible(){
+    var v = listBase().filter(passDate);
+    var ord = dates();
+    return v.slice().sort(function(a, b){ return ord.indexOf(a.date) - ord.indexOf(b.date); });
+  }
+  function realDates(){ return dates().filter(function(d){ return !isExDate(d); }); }
+  function nextRadar(){
+    var now = new Date();
+    var done = realDates();
+    for (var n = 0; n < 10; n++){
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, 20, 0, 0);
+      var wd = d.getDay();
+      if (wd !== 1 && wd !== 4) continue;
+      if (n === 0 && now.getHours() >= 20) continue;
+      var key = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      if (done.indexOf(key) !== -1) continue;
+      return d;
+    }
+    return null;
+  }
+
+  function dates(){ 
+    var seen = {}, out = [];
+    IDEAS.forEach(function(i){ if (!seen[i.date]){ seen[i.date] = 1; out.push(i.date); } });
+    var exd = {};
+    out.forEach(function(d){
+      exd[d] = IDEAS.filter(function(i){ return i.date === d; }).every(function(i){ return i.example; });
+    });
+    out.sort(function(a, b){
+      if (exd[a] !== exd[b]) return exd[a] ? 1 : -1;
+      return a < b ? 1 : (a > b ? -1 : 0);
+    });
+    return out;
+  }
+  function countByDate(d){
+    return listBase().filter(function(i){ return i.date === d; }).length;
+  }
+  function countByCat(k){
+    return IDEAS.filter(function(i){
+      return (k === 'all' || i.cat === k) && passStar(i) && passDate(i);
+    }).length;
+  }
+
+  function saveState(){ store(K_STATE, JSON.stringify({ date:state.date, cat:state.cat, starOnly:state.starOnly })); }
+  function saveStar(){ store(K_STAR, JSON.stringify(starred)); }
+
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.4 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.6l6-.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+  var STAR_FILL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.9l2.8 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.7 6.3 20.8l1.1-6.5L2.7 9.7l6.5-.9z" fill="currentColor"/></svg>';
+  var ARW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  /* ---------- filters ---------- */
+  function renderDates(){
+    var html = '';
+    var total = listBase().length;
+    html += '<button class="dchip' + (state.date === 'all' ? ' on' : '') + '" data-date="all">전체 <em>' + total + '</em></button>';
+    dates().forEach(function(d){
+      var n = countByDate(d);
+      if (!n) return;
+      var p = dparts(d);
+      html += '<button class="dchip' + (state.date === d ? ' on' : '') + '" data-date="' + d + '">' +
+        '<span class="num">' + p.y + '.' + p.m + '.' + p.d + '</span>' +
+        ' <span class="dw">(' + p.wd + ')</span> <em>' + n + '</em></button>';
+    });
+    var el = $('#dateChips');
+    el.innerHTML = html;
+    el.classList.toggle('fade-r', el.scrollWidth > el.clientWidth + 1);
+  }
+
+  function renderCats(){
+    var html = '';
+    CATS.forEach(function(c){
+      var n = countByCat(c.k);
+      if (!n && c.k !== 'all') return;
+      html += '<button class="cchip' + (state.cat === c.k ? ' on' : '') + '" data-cat="' + c.k + '">' +
+        c.l + ' <em>' + n + '</em></button>';
+    });
+    $('#catChips').innerHTML = html;
+  }
+
+  function renderStarToggle(){
+    var b = $('#starToggle');
+    b.classList.toggle('on', state.starOnly);
+    b.setAttribute('aria-pressed', state.starOnly ? 'true' : 'false');
+    $('#starN').textContent = starred.length;
+    $('#stStar').textContent = starred.length;
+    var runs = realDates().length;
+    $('#stRuns').textContent = runs;
+  }
+
+  /* ---------- list ---------- */
+  function renderList(){
+    var items = listVisible();
+    var el = $('#list');
+    var filtered = state.cat !== 'all' || state.starOnly || state.date !== 'all';
+
+    var head = '<div class="listinfo">' +
+      (filtered
+        ? '조건에 맞는 아이디어 <b>' + items.length + '</b>개 / 전체 <b>' + IDEAS.length + '</b>개'
+        : '아이디어 <b>' + items.length + '</b>개 · 최근 레이더부터') +
+      '<span class="sp"></span>' +
+      (filtered ? '<button class="reset" id="resetBtn">필터 지우기</button>' : '') +
+      '</div>';
+
+    if (!items.length){
+      el.innerHTML = head +
+        '<div class="empty"><div class="big">' + (state.starOnly ? '아직 찜한 아이디어가 없어요' : '이 조건에 맞는 아이디어가 없어요') + '</div>' +
+        '<p>' + (state.starOnly
+          ? '카드 오른쪽 위 <b>☆ 찜</b> 버튼을 누르면 여기에 모입니다.<br>찜은 이 기기에 저장됩니다.'
+          : '다른 분야나 날짜를 골라 보세요.') + '</p>' +
+        '<button id="emptyReset">' + (state.starOnly ? '전체 아이디어 보기' : '필터 지우기') + '</button></div>';
+      bindReset();
+      return;
+    }
+
+    var groups = {}, order = [];
+    items.forEach(function(i){
+      if (!groups[i.date]){ groups[i.date] = []; order.push(i.date); }
+      groups[i.date].push(i);
+    });
+    var dOrder = dates();
+    order.sort(function(a, b){ return dOrder.indexOf(a) - dOrder.indexOf(b); });
+
+    var html = head;
+    order.forEach(function(d){
+      var arr = groups[d];
+      var cats = {};
+      arr.forEach(function(i){ cats[i.cat] = (cats[i.cat] || 0) + 1; });
+      var catTxt = Object.keys(cats).map(function(k){ return CATL[k] + ' ' + cats[k]; }).join(' · ');
+      var p = dparts(d);
+      var hasEx = arr.some(function(i){ return i.example; });
+
+      html += '<section class="day" data-day="' + d + '">';
+      html += '<div class="dayhead">' +
+        '<button class="dtile" data-date="' + d + '" aria-label="' + dLong(d) + '만 보기">' +
+          '<b class="num">' + p.m + '.' + p.d + '</b><i>' + p.wd + '</i></button>' +
+        '<div class="dm"><h2>' + dLong(d) + ' <span>· ' + (isExDate(d) ? '레이더 예정' : '레이더 20:00') + '</span></h2>' +
+          '<div class="dmeta">' + relDate(d) + '<span class="dsep">·</span>' + catTxt + '<span class="dsep">·</span>수익화안 ' + arr.length + '장</div></div>' +
+        '<span class="dn">' + arr.length + '</span>' +
+        '</div>';
+
+      if (hasEx){
+        html += '<p class="exnote"><b>예시 카드</b> — 이 날 레이더는 아직 돌지 않았습니다. 화면 확인용으로 채워 둔 2장이며, 목요일 20:00에 실제 저장소·수치로 바뀝니다.</p>';
+      }
+
+      html += '<div class="cards">';
+      arr.forEach(function(i){ html += cardHTML(i); });
+      html += '</div></section>';
+    });
+
+    el.innerHTML = html + listFoot();
+    bindReset();
+    if (state.sel){
+      var sel = el.querySelector('.card[data-id="' + state.sel + '"]');
+      if (sel) sel.classList.add('sel');
+    }
+  }
+
+  function listFoot(){
+    var n = nextRadar();
+    if (!n) return '';
+    var txt = n.getFullYear() + '년 ' + (n.getMonth() + 1) + '월 ' + n.getDate() + '일 (' + WD[n.getDay()] + ') 20:00';
+    return '<div class="listfoot"><span class="lf-dot"></span>' +
+      '<div><b>다음 레이더</b> ' + txt + '<br>' +
+      '<span>월·목 저녁 8시에 자동으로 돌아 그날 카드가 실제 저장소·수치로 채워집니다.</span></div></div>';
+  }
+
+  function cardHTML(i){
+    var star = isStar(i.id);
+    var own = i.repo.indexOf('/') > -1 ? i.repo.split('/')[0] : '';
+    var name = own ? '<span class="own">' + esc(own) + '/</span>' + esc(i.repo.split('/').slice(1).join('/')) : esc(i.repo);
+    var memo = store(K_MEMO + i.id);
+    return '<article class="card' + (i.example ? ' ex' : '') + (state.sel === i.id ? ' sel' : '') + '" data-id="' + i.id + '">' +
+      '<div class="crow">' +
+        '<span class="cat ' + i.cat + '"><i></i>' + CATL[i.cat] + '</span>' +
+        '<span class="repo">' + name + '</span>' +
+        (i.stars == null ? '' : '<span class="starnum">★ ' + fmtK(i.stars) + '</span>') +
+        '<span class="sp"></span>' +
+        '<button class="bstar' + (star ? ' on' : '') + '" data-star="' + i.id + '" aria-pressed="' + star + '" aria-label="' + esc(i.repo) + ' 찜">' +
+          (star ? STAR_FILL : STAR_SVG) + '찜</button>' +
+      '</div>' +
+      '<h3><button class="tbtn" data-open="' + i.id + '">' + esc(i.title) + '</button></h3>' +
+      '<p class="what"><b>원본</b> · ' + esc(i.oneliner) + '</p>' +
+      '<div class="variant"><div class="vhead"><b>홍길동님 버전</b><s>수익화·변형안</s></div>' +
+        '<p>' + esc(i.variant) + '</p></div>' +
+      (memo && memo.trim() ? '<div class="memonote">' + '<b>메모</b>' + esc(memo.trim().slice(0, 60)) + (memo.trim().length > 60 ? '…' : '') + '</div>' : '') +
+      '<div class="foot">' +
+        (i.tags || []).map(function(t){ return '<span class="mchip">' + esc(t) + '</span>'; }).join('') +
+        '<span class="sp"></span>' +
+        '<span class="go">자세히 ' + ARW + '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ---------- rail ---------- */
+  function renderRail(){
+    var nav = CATS.map(function(c){
+      var dot = c.k === 'all' ? '' : '<i class="sdot ' + c.k + '"></i>';
+      return '<button class="rnav' + (state.cat === c.k && !state.starOnly ? ' on' : '') + '" data-cat="' + c.k + '">' +
+        dot + c.l + '<span class="n">' + countByCat(c.k) + '</span></button>';
+    }).join('');
+    nav += '<button class="rnav star' + (state.starOnly ? ' on' : '') + '" data-star-only="1">' +
+      '<i class="sdot star"></i>찜한 아이디어<span class="n">' + starred.length + '</span></button>';
+    $('#railNav').innerHTML = nav;
+
+    var rd = '<button class="rd' + (state.date === 'all' ? ' on' : '') + '" data-date="all">전체 날짜<span class="n">' + listBase().length + '</span></button>';
+    dates().forEach(function(d){
+      var p = dparts(d);
+      rd += '<button class="rd' + (state.date === d ? ' on' : '') + '" data-date="' + d + '">' +
+        p.m + '.' + p.d + ' (' + p.wd + ')<span class="n">' + countByDate(d) + '</span></button>';
+    });
+    $('#railDates').innerHTML = rd;
+  }
+
+  /* ---------- reader ---------- */
+  function renderReader(){
+    var pane = $('#readPane'), box = $('#reader');
+    var id = state.sel;
+    var idea = null;
+    IDEAS.forEach(function(i){ if (i.id === id) idea = i; });
+
+    if (!idea){
+      box.className = 'reader blank';
+      box.innerHTML = '<p>왼쪽 목록에서 아이디어를 고르면<br>수익화안과 메모를 여기서 봅니다.</p>';
+      $('#rLab').textContent = '아이디어 상세';
+      $('#rStar').classList.remove('on');
+      return;
+    }
+    box.className = 'reader';
+
+    var star = isStar(idea.id);
+    var lab = '<b>' + esc(idea.repo) + '</b> · ' + dChip(idea.date);
+    $('#rLab').innerHTML = lab;
+    var rb = $('#rStar');
+    rb.classList.toggle('on', star);
+    rb.setAttribute('aria-pressed', star ? 'true' : 'false');
+    rb.querySelector('span').textContent = star ? '찜함' : '찜';
+
+    var nums = '';
+    nums += '<div><dt>전체 별표</dt><dd>' + (idea.stars == null ? '—' : '★ ' + fmtNum(idea.stars)) + '</dd></div>';
+    nums += '<div><dt>오늘</dt><dd class="up">' + (idea.today || '—') + '</dd></div>';
+    nums += '<div><dt>' + (idea.week ? '7일' : '포크') + '</dt><dd>' + (idea.week || idea.forks || '—') + '</dd></div>';
+    nums += '<div><dt>라이선스</dt><dd class="lic">' + (idea.license || '—') + '</dd></div>';
+
+    var memoTxt = store(K_MEMO + idea.id) || '';
+
+    var html = '';
+    html += '<div class="r-meta"><span class="cat ' + idea.cat + '"><i></i>' + CATL[idea.cat] + '</span>' +
+      (idea.example ? '<span class="exchip">예시</span>' : '') +
+      '<span class="dot"></span><time>' + dChip(idea.date) + ' 레이더</time></div>';
+    html += '<h1>' + esc(idea.title) + '</h1>';
+    html += '<div class="r-repo">' +
+      (idea.repoUrl
+        ? '<a href="' + esc(idea.repoUrl) + '" target="_blank" rel="noopener">' + esc(idea.repo) +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></a>'
+        : '<span>' + esc(idea.repo) + '</span>') +
+      '<span class="st">' + (idea.stars == null ? '★ 예정' : '★ ' + fmtK(idea.stars)) + '</span>' +
+      (idea.lang && idea.lang !== '—' ? '<span>· ' + esc(idea.lang) + '</span>' : '') +
+      '</div>';
+    html += '<p class="r-lead">' + esc(idea.pitch) + '</p>';
+
+    if (idea.example){
+      html += '<div class="notice"><b>예시 카드입니다.</b> ' + dChip(idea.date) + ' 레이더가 돌면 실제 저장소와 수치로 교체됩니다. 화면 흐름을 확인하는 용도로만 봐 주세요.</div>';
+    }
+
+    html += '<dl class="numstrip">' + nums + '</dl>';
+
+    html += '<section class="sec"><h3 class="sec-h">원본이 하는 일</h3><p>' + esc(idea.oneliner) + '</p></section>';
+    html += '<section class="sec"><h3 class="sec-h">왜 떴는지</h3><p>' + esc(idea.why) + '</p>' +
+      (idea.caution ? '<div class="caution"><b>쓸 때 주의.</b> ' + esc(idea.caution) + '</div>' : '') + '</section>';
+
+    html += '<div class="vbox"><p class="eyebrow">홍길동님 버전 · 수익화 변형안</p>' +
+      '<p class="vt">' + esc(idea.variant) + '</p>' +
+      '<span class="pitch"><s>한 줄 피치</s>' + esc(idea.pitch) + '</span></div>';
+
+    html += '<section class="sec"><h3 class="sec-h">수익화 모델</h3>' +
+      idea.models.map(function(m){
+        return '<div class="mrow"><span class="mk">' + esc(m.k) + '</span><p>' + esc(m.t) + '</p></div>';
+      }).join('') + '</section>';
+
+    html += '<section class="memo"><h3 class="sec-h">내 메모</h3>' +
+      '<textarea id="memoBox" placeholder="만들면 어떤 모습일지, 누구에게 팔지, 다음에 확인할 것을 적어 두세요.">' + esc(memoTxt) + '</textarea>' +
+      '<div class="mfoot"><span class="saved" id="savedTag">저장됨</span>' +
+        '<span>이 기기에만 저장됩니다 (localStorage)</span><span class="sp"></span>' +
+        '<span class="cnt" id="memoCnt">' + memoTxt.length + '자</span></div></section>';
+
+    var idx = -1;
+    var vis = listVisible();
+    vis.forEach(function(i, n){ if (i.id === idea.id) idx = n; });
+    var nxt = idx > -1 ? vis[(idx + 1) % vis.length] : null;
+
+    html += '<div class="r-foot">' +
+      (idea.repoUrl
+        ? '<a class="btn-primary" href="' + esc(idea.repoUrl) + '" target="_blank" rel="noopener">GitHub에서 원본 보기' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8"/></svg></a>'
+        : '<span class="btn-primary off">원본 링크는 레이더가 돌면 채워집니다</span>') +
+      (nxt && nxt.id !== idea.id
+        ? '<button class="nextcard" data-open="' + nxt.id + '"><p class="eyebrow">다음 아이디어</p>' +
+          '<div class="nt">' + esc(nxt.title) + '</div>' +
+          '<div class="nm">' + esc(nxt.repo) + ' · ' + dChip(nxt.date) + '</div></button>'
+        : '') +
+      '</div>';
+
+    box.innerHTML = html;
+
+    var ta = $('#memoBox');
+    var tag = $('#savedTag');
+    var cnt = $('#memoCnt');
+    var tmr = null;
+    ta.addEventListener('input', function(){
+      cnt.textContent = ta.value.length + '자';
+      clearTimeout(tmr);
+      tmr = setTimeout(function(){
+        if (ta.value.trim()) store(K_MEMO + idea.id, ta.value); else store(K_MEMO + idea.id, null);
+        tag.textContent = '저장됨';
+        tag.classList.add('on');
+        setTimeout(function(){ tag.classList.remove('on'); }, 1400);
+        var card = document.querySelector('.card[data-id="' + idea.id + '"]');
+        if (card) card.outerHTML = cardHTML(idea);
+        bindStars();
+      }, 400);
+    });
+    $('#readScroll').scrollTop = 0;
+  }
+
+  function open(id){
+    state.sel = id;
+    renderReader();
+    $('#readPane').classList.add('open');
+    var card = document.querySelector('.card[data-id="' + id + '"]');
+    document.querySelectorAll('.card.sel').forEach(function(c){ c.classList.remove('sel'); });
+    if (card) card.classList.add('sel');
+  }
+  function close(){
+    state.sel = null;
+    $('#readPane').classList.remove('open');
+    document.querySelectorAll('.card.sel').forEach(function(c){ c.classList.remove('sel'); });
+  }
+
+  /* ---------- star ---------- */
+  function toggleStar(id){
+    var at = starred.indexOf(id);
+    if (at === -1) starred.push(id); else starred.splice(at, 1);
+    saveStar();
+    renderStarToggle();
+    renderDates();
+    renderCats();
+    renderRail();
+    renderList();
+    bindStars();
+    if (state.sel) renderReader();
+  }
+
+  function bindStars(){
+    document.querySelectorAll('[data-star]').forEach(function(b){
+      if (b.dataset.bound) return;
+      b.dataset.bound = '1';
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        ev.preventDefault();
+        toggleStar(b.getAttribute('data-star'));
+      });
+    });
+  }
+
+  function bindReset(){
+    document.querySelectorAll('#resetBtn, #emptyReset').forEach(function(r){
+      r.addEventListener('click', function(){
+        state.cat = 'all'; state.date = 'all'; state.starOnly = false;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  /* ---------- events ---------- */
+  function renderAll(){
+    if (state.date !== 'all' && countByDate(state.date) === 0){ state.date = 'all'; saveState(); }
+    renderStarToggle();
+    renderDates();
+    renderCats();
+    var vis = listVisible();
+    if (state.sel && !vis.some(function(i){ return i.id === state.sel; })) state.sel = null;
+    if (!state.sel && window.innerWidth >= 1024 && vis.length) state.sel = vis[0].id;
+    renderList();
+    renderRail();
+    bindStars();
+    renderReader();
+  }
+
+  $('#dateChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-date]');
+    if (!b) return;
+    state.date = b.getAttribute('data-date');
+    saveState(); renderAll();
+  });
+  $('#catChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-cat]');
+    if (!b) return;
+    state.cat = b.getAttribute('data-cat');
+    saveState(); renderAll();
+  });
+  $('#starToggle').addEventListener('click', function(){
+    state.starOnly = !state.starOnly;
+    saveState(); renderAll();
+  });
+  $('#railNav').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-star-only')){ state.starOnly = !state.starOnly; }
+    else { state.cat = b.getAttribute('data-cat'); state.starOnly = false; }
+    saveState(); renderAll();
+  });
+  $('#railDates').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-date]');
+    if (!b) return;
+    state.date = b.getAttribute('data-date');
+    saveState(); renderAll();
+  });
+
+  $('#list').addEventListener('click', function(ev){
+    var d = ev.target.closest('.dtile');
+    if (d){ state.date = d.getAttribute('data-date'); saveState(); renderAll(); return; }
+    var c = ev.target.closest('.card');
+    if (c){ open(c.getAttribute('data-id')); }
+  });
+  $('#readPane').addEventListener('click', function(ev){
+    var n = ev.target.closest('[data-open]');
+    if (n){ open(n.getAttribute('data-open')); }
+  });
+  $('#backBtn').addEventListener('click', close);
+  $('#rStar').addEventListener('click', function(){
+    if (state.sel) toggleStar(state.sel);
+  });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && $('#readPane').classList.contains('open') && window.innerWidth < 1024) close();
+  });
+
+  /* ---------- boot ---------- */
+  renderAll();
+
+  window.__in = {
+    ideas: IDEAS,
+    get state(){ return state; },
+    get starred(){ return starred.slice(); },
+    setDate: function(d){ state.date = d; saveState(); renderAll(); },
+    setCat: function(c){ state.cat = c; saveState(); renderAll(); },
+    setStarOnly: function(v){ state.starOnly = !!v; saveState(); renderAll(); },
+    open: open,
+    close: close,
+    star: toggleStar,
+    memoKey: function(id){ return store(K_MEMO + id); }
+  };
+})();
+</script>
+</body>
+</html>
